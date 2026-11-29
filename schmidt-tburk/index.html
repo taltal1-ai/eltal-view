@@ -642,7 +642,9 @@ document.querySelectorAll("#opt a").forEach(a => a.addEventListener("click", e =
     on: TOGGLES.filter(id => document.getElementById(id).getAttribute("aria-pressed") === "true"),
     p: document.body.classList.contains("panel-open") ? 1 : 0 };
   e.preventDefault();
-  location.href = a.getAttribute("href").split("#")[0] + "#v=" + encodeURIComponent(JSON.stringify(st));
+  // ?b= the build stamp: the plain page name may still sit in the browser's cache as an older build
+  // (one without this view hand-over), which then opens at the start view
+  location.href = a.getAttribute("href").split("#")[0] + "?b=1795960338#v=" + encodeURIComponent(JSON.stringify(st));
 }));
 try {
   const m = location.hash.match(/^#v=(.+)$/);
