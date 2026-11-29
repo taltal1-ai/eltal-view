@@ -521,6 +521,30 @@ const footMat = new THREE.MeshBasicMaterial({ color: lin("#6f7a8c"), transparent
 });
 // overall dimensions with the outline (Tal 29.11): overall outside, the breakdown inside; at the column
 // the room side (to its inner face) and the outside (to its outer face); the upper-floor line dashed
+// a dimension number printed flat on the floor along its dimension line, like on a drawing: it reads
+// from above and in perspective, and the stair hides it like any object (Tal 29.11)
+function floorLabel(text, x, y, ang, size) {
+  const c = document.createElement("canvas");
+  c.width = 160; c.height = 80;
+  const k = c.getContext("2d");
+  k.font = "bold 46px Arial, sans-serif";
+  const w = Math.min(152, k.measureText(text).width + 22);
+  k.fillStyle = "rgba(255,255,255,0.88)";
+  k.fillRect(80 - w / 2, 12, w, 56);
+  k.fillStyle = "#1b2a4a"; k.textAlign = "center"; k.textBaseline = "middle";
+  k.fillText(text, 80, 40);
+  const tx = new THREE.CanvasTexture(c);
+  tx.encoding = THREE.sRGBEncoding;
+  tx.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  if (ang > Math.PI / 2 + 1e-6) ang -= Math.PI;            // keep the text upright in the plan
+  if (ang <= -Math.PI / 2 + 1e-6) ang += Math.PI;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(size * 2, size),
+    new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false }));
+  m.position.set(x, y, 5);
+  m.rotation.z = ang;
+  m.renderOrder = 3;
+  return m;
+}
 function dim(a, b, o, text) {
   const n = Math.hypot(o[0], o[1]), ex = [o[0] / n * 40, o[1] / n * 40];
   const A = [a[0] + o[0], a[1] + o[1]], B2 = [b[0] + o[0], b[1] + o[1]];
@@ -531,7 +555,8 @@ function dim(a, b, o, text) {
   arr.push(A[0], A[1], z, B2[0], B2[1], z);
   [A, B2].forEach(P => arr.push(P[0] - t[0], P[1] - t[1], z, P[0] + t[0], P[1] + t[1], z));
   outline.add(segs(arr, new THREE.LineBasicMaterial({ color: INKL })));
-  outline.add(label(text, (A[0] + B2[0]) / 2 + o[0] / n * 90, (A[1] + B2[1]) / 2 + o[1] / n * 90, 6, 110, true));
+  outline.add(floorLabel(text, (A[0] + B2[0]) / 2 + o[0] / n * 90, (A[1] + B2[1]) / 2 + o[1] / n * 90,
+    Math.atan2(u[1], u[0]), 110));
 }
 const YC = DATA.YW - DATA.LW;                                // the column's inner face
 dim([XL, DATA.YW + 100], [XR, DATA.YW + 100], [0, 200], String(Math.round(XR - XL)));          // back wall
