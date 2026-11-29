@@ -104,6 +104,9 @@
     <button id="v-side" type="button" aria-pressed="false">צד</button>
     <button id="v-top" type="button" aria-pressed="false">מבט על</button>
     <button id="walls" type="button" aria-pressed="true">קירות</button>
+    <button id="slab" type="button" aria-pressed="true">רצפה עליונה</button>
+    <button id="floor" type="button" aria-pressed="true">רצפה</button>
+    <button id="skeleton" type="button" aria-pressed="false">שלד בלבד</button>
   </div>
   <div class="views" role="group" aria-label="קווי עזר">
     <button id="outline" type="button" aria-pressed="false">קווי קירות ברצפה</button>
@@ -285,6 +288,8 @@ DATA.inst.forEach((it, idx) => {
   mesh.matrix.set(e[0], e[3], e[6], e[9], e[1], e[4], e[7], e[10], e[2], e[5], e[8], e[11], 0, 0, 0, 1);
   mesh.castShadow = mesh.receiveShadow = true;
   mesh.name = it.t;
+  // "skeleton only" hides the wood and the 5 mm underside closure, so the steel frame shows
+  mesh.userData.cover = part.m === "wood" || /soffit/i.test(it.t);
   stair.add(mesh);
 });
 scene.add(stair);
@@ -322,6 +327,30 @@ column.castShadow = true;
   walls.add(e);
 });
 scene.add(walls);
+
+// ---- the upper floor beyond the opening and its UPN 140 (Tal 26.11, context only): floor 304 above the
+// UPN top; web 7 on the slab edge, flanges 60 x 10 towards the stair. Own toggle, like the lower floor.
+const slab = new THREE.Group();
+{
+  const YF = DATA.YW - DATA.FL, UPN = DATA.H - 304, XL0 = -DATA.GAP, XR0 = DATA.B + DATA.GAP;
+  const t = DATA.H - UPN + 140;
+  const m = new THREE.Mesh(new THREE.BoxGeometry(XR0 - XL0, 900, t),
+    new THREE.MeshStandardMaterial({ color: lin("#cfcac0"), roughness: 0.92, transparent: true, opacity: 0.32,
+      depthWrite: false, side: THREE.DoubleSide }));
+  m.position.set(DATA.B / 2, YF - 450, DATA.H - t / 2);
+  m.renderOrder = 2;
+  const e = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), new THREE.LineBasicMaterial({ color: lin("#a9a69e") }));
+  e.position.copy(m.position);
+  slab.add(m, e);
+  const upnMat = new THREE.MeshStandardMaterial({ color: lin("#5f6670"), roughness: 0.6, metalness: 0.4 });
+  [[7, 140, YF + 3.5, UPN - 70], [60, 10, YF + 30, UPN - 5], [60, 10, YF + 30, UPN - 135]].forEach(([sy, sz, y, z]) => {
+    const b = new THREE.Mesh(new THREE.BoxGeometry(XR0 - XL0, sy, sz), upnMat);
+    b.position.set(DATA.B / 2, y, z);
+    b.castShadow = b.receiveShadow = true;
+    slab.add(b);
+  });
+}
+scene.add(slab);
 
 // ---- helper lines (Tal, 22.11): the walls' outline on the floor, and the dashed 10 cm grids of the
 // side view (from 3 o'clock, on the right wall plane) and the entry view (from 6, on the entry plane)
@@ -431,6 +460,15 @@ function setView(id) {
   Object.keys(VIEWS).forEach(k => document.getElementById(k).setAttribute("aria-pressed", String(k === id)));
 }
 Object.keys(VIEWS).forEach(k => document.getElementById(k).addEventListener("click", () => setView(k)));
+document.getElementById("skeleton").addEventListener("click", e => {
+  const on = e.currentTarget.getAttribute("aria-pressed") !== "true";
+  stair.children.forEach(m => { if (m.userData.cover) m.visible = !on; });
+  e.currentTarget.setAttribute("aria-pressed", String(on));
+});
+[["slab", slab], ["floor", floor]].forEach(([id, obj]) => document.getElementById(id).addEventListener("click", e => {
+  obj.visible = !obj.visible;
+  e.currentTarget.setAttribute("aria-pressed", String(obj.visible));
+}));
 document.getElementById("walls").addEventListener("click", e => {
   walls.visible = !walls.visible;
   e.currentTarget.setAttribute("aria-pressed", String(walls.visible));
