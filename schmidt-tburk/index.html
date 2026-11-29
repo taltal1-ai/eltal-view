@@ -83,7 +83,7 @@
 <section class="card" dir="rtl">
   <div>
     <h1>מדרגות U · 3293 ממ</h1>
-    <p class="sub">פח 8 ממ צבוע, מדרכי עץ 40 ממ, מעקה פחם</p>
+    <p class="sub">פח 8 ממ צבוע, מדרכי עץ 40 ממ, מעקה RAL 9005</p>
   </div>
   <dl>
     <dt>רום</dt><dd>173.3 ממ × 19</dd>
@@ -97,7 +97,7 @@
   <div class="swatches">
     <span class="sw"><i style="background:#F1F0EA"></i>RAL 9016</span>
     <span class="sw"><i style="background:#B8834C"></i>עץ</span>
-    <span class="sw"><i style="background:#2B2C2E"></i>פחם</span>
+    <span class="sw"><i style="background:#0A0A0A"></i>RAL 9005</span>
   </div>
   <div class="views" role="group" aria-label="זווית מבט">
     <button id="v-front" type="button" aria-pressed="true">כניסה</button>
@@ -224,7 +224,7 @@ const lin = hex => new THREE.Color(hex).convertSRGBToLinear();
 const oak = oakTexture();
 const MAT = {
   white: new THREE.MeshStandardMaterial({ color: lin("#F1F0EA"), roughness: 0.5, metalness: 0 }),   // RAL 9016
-  black: new THREE.MeshStandardMaterial({ color: lin("#2B2C2E"), roughness: 0.42, metalness: 0.35 }),
+  black: new THREE.MeshStandardMaterial({ color: lin("#0A0A0A"), roughness: 0.42, metalness: 0.35 }),
 };
 const woodMat = () => new THREE.MeshStandardMaterial({ map: oak, roughness: 0.5, metalness: 0, envMapIntensity: 0.6 });
 
