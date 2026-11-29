@@ -344,7 +344,9 @@ const slab = new THREE.Group();
   const e = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), new THREE.LineBasicMaterial({ color: lin("#a9a69e") }));
   e.position.copy(m.position);
   slab.add(m, e);
-  const upnMat = new THREE.MeshStandardMaterial({ color: lin("#5f6670"), roughness: 0.6, metalness: 0.4 });
+  const upnMat = new THREE.MeshStandardMaterial({ color: lin("#5f6670"), roughness: 0.6, metalness: 0.4 ,
+  // the stair's top plate sits in the UPN web (the accepted clash): let the stair win the depth test, no flicker (Tal 29.11)
+  polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2 });
   [[7, 140, YF + 3.5, UPN - 70], [60, 10, YF + 30, UPN - 5], [60, 10, YF + 30, UPN - 135]].forEach(([sy, sz, y, z]) => {
     const b = new THREE.Mesh(new THREE.BoxGeometry(XR0 - XL0 - 4, sy, sz), upnMat);
     b.position.set(DATA.B / 2, y, z);
