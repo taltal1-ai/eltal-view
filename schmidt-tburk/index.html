@@ -142,7 +142,7 @@ const camera = new THREE.PerspectiveCamera(38, 1, 50, 60000);
 camera.up.set(0, 0, 1);
 const controls = new THREE.OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
-controls.maxPolarAngle = Math.PI * 0.495;
+controls.maxPolarAngle = Math.PI;   // Tal 29.11: may look from below (the floor plane is one-sided)
 const CENTER = new THREE.Vector3(DATA.B / 2, 1400, 1450);
 
 // ---- lights
