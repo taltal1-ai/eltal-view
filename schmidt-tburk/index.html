@@ -335,19 +335,20 @@ const slab = new THREE.Group();
 {
   const YF = DATA.YW - DATA.FL, UPN = DATA.H - 304, XL0 = -DATA.GAP, XR0 = DATA.B + DATA.GAP;
   const t = DATA.H - UPN + 140;
-  const m = new THREE.Mesh(new THREE.BoxGeometry(XR0 - XL0, 900, t),
+  const m = new THREE.Mesh(new THREE.BoxGeometry(XR0 - XL0, 894, t),
     new THREE.MeshStandardMaterial({ color: lin("#cfcac0"), roughness: 0.92, transparent: true, opacity: 0.32,
       depthWrite: false, side: THREE.DoubleSide }));
-  m.position.set(DATA.B / 2, YF - 450, DATA.H - t / 2);
+  m.position.set(DATA.B / 2, YF - 453,   // 3 mm clear of the UPN web: shared faces flickered (Tal 29.11)
+    DATA.H - t / 2);
   m.renderOrder = 2;
   const e = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), new THREE.LineBasicMaterial({ color: lin("#a9a69e") }));
   e.position.copy(m.position);
   slab.add(m, e);
   const upnMat = new THREE.MeshStandardMaterial({ color: lin("#5f6670"), roughness: 0.6, metalness: 0.4 });
   [[7, 140, YF + 3.5, UPN - 70], [60, 10, YF + 30, UPN - 5], [60, 10, YF + 30, UPN - 135]].forEach(([sy, sz, y, z]) => {
-    const b = new THREE.Mesh(new THREE.BoxGeometry(XR0 - XL0, sy, sz), upnMat);
+    const b = new THREE.Mesh(new THREE.BoxGeometry(XR0 - XL0 - 4, sy, sz), upnMat);
     b.position.set(DATA.B / 2, y, z);
-    b.castShadow = b.receiveShadow = true;
+    b.castShadow = true;   // no receiveShadow: the web showed a dotted shadow-acne pattern (Tal 29.11)
     slab.add(b);
   });
 }
