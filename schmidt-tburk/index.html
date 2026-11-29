@@ -448,6 +448,29 @@ const footMat = new THREE.MeshBasicMaterial({ color: lin("#6f7a8c"), transparent
   m.position.set((x0 + x1) / 2, (y0 + y1) / 2, 2);
   outline.add(m);
 });
+// overall dimensions with the outline (Tal 29.11): overall outside, the breakdown inside; at the column
+// the room side (to its inner face) and the outside (to its outer face); the upper-floor line dashed
+function dim(a, b, o, text) {
+  const n = Math.hypot(o[0], o[1]), ex = [o[0] / n * 40, o[1] / n * 40];
+  const A = [a[0] + o[0], a[1] + o[1]], B2 = [b[0] + o[0], b[1] + o[1]];
+  const d = [B2[0] - A[0], B2[1] - A[1]], L = Math.hypot(...d), u = [d[0] / L, d[1] / L];
+  const t = [(u[0] + o[0] / n) * 28, (u[1] + o[1] / n) * 28];          // 45 deg tick
+  const z = 4, arr = [];
+  arr.push(a[0], a[1], z, A[0] + ex[0], A[1] + ex[1], z, b[0], b[1], z, B2[0] + ex[0], B2[1] + ex[1], z);
+  arr.push(A[0], A[1], z, B2[0], B2[1], z);
+  [A, B2].forEach(P => arr.push(P[0] - t[0], P[1] - t[1], z, P[0] + t[0], P[1] + t[1], z));
+  outline.add(segs(arr, new THREE.LineBasicMaterial({ color: INKL })));
+  outline.add(label(text, (A[0] + B2[0]) / 2 + o[0] / n * 90, (A[1] + B2[1]) / 2 + o[1] / n * 90, 6, 110));
+}
+const YC = DATA.YW - DATA.LW;                                // the column's inner face
+dim([XL, DATA.YW + 100], [XR, DATA.YW + 100], [0, 200], String(Math.round(XR - XL)));          // back wall
+dim([XR + 100, DATA.YW], [XR + 100, YT], [200, 0], String(Math.round(DATA.FL)));               // right wall
+dim([XL - 100, DATA.YW], [XL - 100, YC], [-200, 0], String(Math.round(DATA.LW)));               // room side
+dim([XL - 100, YC], [XL - 100, YE], [-200, 0], String(Math.round(DATA.CD)));                    // the column
+dim([XL - 100, DATA.YW], [XL - 100, YE], [-520, 0], String(Math.round(DATA.LW + DATA.CD)));    // outside
+dim([XL, YE], [XL + DATA.CW, YE], [0, -200], String(Math.round(DATA.CW)));                      // column width
+// the upper-floor line (end of tread 18) across the room, dashed
+outline.add(segs([XL, YT, 3, XR, YT, 3], new THREE.LineDashedMaterial({ color: INKL, dashSize: 60, gapSize: 40 })));
 outline.visible = false;
 scene.add(outline);
 // a grid in the vertical plane through o along unit u (plan), uLen long: heights 10..210 cm,
