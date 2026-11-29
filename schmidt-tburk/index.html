@@ -402,10 +402,12 @@ const back = new THREE.Mesh(new THREE.BoxGeometry(DATA.B + 2 * DATA.GAP + 200, 1
 back.position.set(DATA.B / 2, DATA.YW + 50, WH / 2);
 const left = new THREE.Mesh(new THREE.BoxGeometry(100, DATA.LW + 100, WH), wallMat);
 left.position.set(-DATA.GAP - 50, DATA.YW - (DATA.LW + 100) / 2 + 100, WH / 2);
-const column = new THREE.Mesh(new THREE.BoxGeometry(DATA.CW, DATA.CD, WH),
+// the concrete column stops under the upper floor: at the slab's underside = the UPN's bottom (Tal 29.11)
+const CH = DATA.H - 304 - 140;
+const column = new THREE.Mesh(new THREE.BoxGeometry(DATA.CW, DATA.CD, CH),
   new THREE.MeshStandardMaterial({ color: lin("#9c988f"), roughness: 0.95,
     transparent: true, opacity: 0.45, depthWrite: false, side: THREE.DoubleSide }));
-column.position.set(-DATA.GAP + DATA.CW / 2, DATA.YW - DATA.LW - DATA.CD / 2, WH / 2);
+column.position.set(-DATA.GAP + DATA.CW / 2, DATA.YW - DATA.LW - DATA.CD / 2, CH / 2);
 column.castShadow = true;
 [back, left, column].forEach(w => { w.receiveShadow = true; w.renderOrder = 2; walls.add(w); });
 // edges drawn solid, so the see-through walls still read as walls
