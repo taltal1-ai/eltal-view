@@ -483,7 +483,7 @@ function segs(arr, mat) {
   if (mat.isLineDashedMaterial) l.computeLineDistances();
   return l;
 }
-function label(text, x, y, z, size) {
+function label(text, x, y, z, size, hide = false) {
   const c = document.createElement("canvas");
   c.width = 160; c.height = 80;
   const k = c.getContext("2d");
@@ -496,7 +496,8 @@ function label(text, x, y, z, size) {
   k.fillText(text, 80, 40);
   const tx = new THREE.CanvasTexture(c);
   tx.encoding = THREE.sRGBEncoding;
-  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, depthTest: false, transparent: true }));
+  // hide: tested against the stair like any object, so a number on the floor goes behind it (Tal 29.11)
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, depthTest: hide, depthWrite: false, transparent: true }));
   sp.scale.set(size * 2, size, 1);
   sp.position.set(x, y, z);
   sp.renderOrder = 10;
@@ -530,7 +531,7 @@ function dim(a, b, o, text) {
   arr.push(A[0], A[1], z, B2[0], B2[1], z);
   [A, B2].forEach(P => arr.push(P[0] - t[0], P[1] - t[1], z, P[0] + t[0], P[1] + t[1], z));
   outline.add(segs(arr, new THREE.LineBasicMaterial({ color: INKL })));
-  outline.add(label(text, (A[0] + B2[0]) / 2 + o[0] / n * 90, (A[1] + B2[1]) / 2 + o[1] / n * 90, 6, 110));
+  outline.add(label(text, (A[0] + B2[0]) / 2 + o[0] / n * 90, (A[1] + B2[1]) / 2 + o[1] / n * 90, 6, 110, true));
 }
 const YC = DATA.YW - DATA.LW;                                // the column's inner face
 dim([XL, DATA.YW + 100], [XR, DATA.YW + 100], [0, 200], String(Math.round(XR - XL)));          // back wall
