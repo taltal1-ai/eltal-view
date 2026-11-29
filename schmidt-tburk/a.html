@@ -155,7 +155,7 @@
     <button id="v-front" type="button" aria-pressed="true">כניסה</button>
     <button id="v-side" type="button" aria-pressed="false">צד</button>
     <button id="v-top" type="button" aria-pressed="false">מבט על</button>
-    <button id="walls" type="button" aria-pressed="true">קירות</button>
+    <button id="walls" type="button" aria-pressed="false">קירות</button>
     <button id="slab" type="button" aria-pressed="true">רצפה עליונה</button>
     <button id="floor" type="button" aria-pressed="true">רצפה</button>
     <button id="skeleton" type="button" aria-pressed="false">שלד בלבד</button>
@@ -163,7 +163,7 @@
     <button id="sheetsBtn" type="button" aria-pressed="false">שרטוט</button>
   </div>
   <div class="views" role="group" aria-label="קווי עזר">
-    <button id="outline" type="button" aria-pressed="false">קווי קירות ברצפה</button>
+    <button id="outline" type="button" aria-pressed="true">קווי קירות ברצפה</button>
     <button id="grid9" type="button" aria-pressed="false">קווים מצד ימין</button>
     <button id="grid6" type="button" aria-pressed="false">קווים מהכניסה</button>
     <button id="gridF" type="button" aria-pressed="false">רשת ברצפה</button>
@@ -438,6 +438,7 @@ column.castShadow = true;
   e.position.copy(w.position);
   walls.add(e);
 });
+walls.visible = false;                  // hidden at the start (Tal 29.11)
 scene.add(walls);
 
 // ---- the upper floor beyond the opening and its UPN 140 (Tal 26.11, context only): floor 304 above the
@@ -540,7 +541,7 @@ dim([XL - 100, DATA.YW], [XL - 100, YE], [-520, 0], String(Math.round(DATA.LW + 
 dim([XL, YE], [XL + DATA.CW, YE], [0, -200], String(Math.round(DATA.CW)));                      // column width
 // the upper-floor line (end of tread 18) across the room, dashed
 outline.add(segs([XL, YT, 3, XR, YT, 3], new THREE.LineDashedMaterial({ color: INKL, dashSize: 60, gapSize: 40 })));
-outline.visible = false;
+outline.visible = true;                 // shown at the start, the walls hidden (Tal 29.11)
 scene.add(outline);
 // a grid in the vertical plane through o along unit u (plan), uLen long: heights 10..210 cm,
 // distances every 10 cm numbered from o (its 0 is in the shared height column); numbers in cm
