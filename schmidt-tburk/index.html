@@ -107,6 +107,7 @@
     <button id="slab" type="button" aria-pressed="true">רצפה עליונה</button>
     <button id="floor" type="button" aria-pressed="true">רצפה</button>
     <button id="skeleton" type="button" aria-pressed="false">שלד בלבד</button>
+    <button id="shadow" type="button" aria-pressed="true">צל</button>
   </div>
   <div class="views" role="group" aria-label="קווי עזר">
     <button id="outline" type="button" aria-pressed="false">קווי קירות ברצפה</button>
@@ -460,6 +461,13 @@ function setView(id) {
   Object.keys(VIEWS).forEach(k => document.getElementById(k).setAttribute("aria-pressed", String(k === id)));
 }
 Object.keys(VIEWS).forEach(k => document.getElementById(k).addEventListener("click", () => setView(k)));
+// shadows on/off (Tal 29.11); materials recompile because the shadow-light count changes
+document.getElementById("shadow").addEventListener("click", e => {
+  const on = e.currentTarget.getAttribute("aria-pressed") !== "true";
+  sun.castShadow = on;
+  scene.traverse(o => { if (o.material) [].concat(o.material).forEach(m => { m.needsUpdate = true; }); });
+  e.currentTarget.setAttribute("aria-pressed", String(on));
+});
 document.getElementById("skeleton").addEventListener("click", e => {
   const on = e.currentTarget.getAttribute("aria-pressed") !== "true";
   stair.children.forEach(m => { if (m.userData.cover) m.visible = !on; });
