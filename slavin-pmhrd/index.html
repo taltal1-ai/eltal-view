@@ -48,7 +48,14 @@ canvas{display:block}
   #ui{top:auto;bottom:8px;right:8px;left:8px;padding:8px 10px;gap:6px}#ui h3{display:none}
   .bar{gap:4px}.bar span{min-width:0;font-size:12px;margin-left:2px}.bar button{font-size:12px;padding:4px 8px}
   #info{left:8px;right:8px;top:8px;bottom:auto;max-width:none;max-height:calc(100% - 150px);overflow:auto;font-size:14px;z-index:6}
-  #showInfo{top:8px;bottom:auto;left:8px;font-size:13px;padding:6px 10px}}
+  #showInfo{top:8px;bottom:auto;left:8px;font-size:13px;padding:6px 10px}
+  /* options behind a ☰ button so they don't hide the model */
+  #ui{display:none;bottom:72px;z-index:7}
+  body.menu #ui{display:flex}
+  body #menuBtn{display:flex}}
+#menuBtn{display:none;position:absolute;right:12px;bottom:12px;width:52px;height:52px;border:0;border-radius:50%;
+  background:var(--navy);color:#fff;font-size:26px;line-height:1;align-items:center;justify-content:center;cursor:pointer;
+  box-shadow:0 4px 14px rgba(27,42,74,.35);z-index:8}
 </style>
 <script type="importmap">
 {"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
@@ -90,6 +97,7 @@ canvas{display:block}
 </div>
 </aside>
 <button id="showInfo">ההודעה מטל</button>
+<button id="menuBtn" aria-label="אפשרויות">☰</button>
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -551,9 +559,10 @@ const qp = new URLSearchParams(location.search);
 if (qp.get('w')) state.w = +qp.get('w');
 if (qp.get('legs')) state.legs = qp.get('legs') === '1';
 state.dims = qp.get('dims') === '1';
-if (qp.get('ui') === '0') document.querySelectorAll('#side,#showInfo').forEach(e => e.style.display = 'none');   // clean images
+if (qp.get('ui') === '0') document.querySelectorAll('#side,#showInfo,#menuBtn').forEach(e => e.style.display = 'none');   // clean images
 build();
 setView(qp.get('view') && VIEWS[qp.get('view')] ? qp.get('view') : 'front');
+document.getElementById('menuBtn').onclick = () => { const on = document.body.classList.toggle('menu'); document.getElementById('menuBtn').textContent = on ? '✕' : '☰'; };
 document.getElementById('hideInfo').onclick = () => { document.getElementById('info').style.display = 'none'; document.getElementById('showInfo').style.display = 'block'; };
 document.getElementById('showInfo').onclick = () => { document.getElementById('info').style.display = ''; document.getElementById('showInfo').style.display = 'none'; };
 
