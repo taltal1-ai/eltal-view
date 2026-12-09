@@ -187,7 +187,7 @@ const SUFX = () => (CUR === "B" ? "_B" : "");
   const box = document.getElementById("sheets"), img = document.getElementById("sheetImg");
   const btn = document.getElementById("sheetsBtn");
   const show = n => {
-    img.src = `stairs_sheet${n}${SUFX()}.png?v=1795958944`;
+    img.src = `stairs_sheet${n}${SUFX()}.png?v=1796811406`;
     document.getElementById("sh1").setAttribute("aria-pressed", String(n === 1));
     document.getElementById("sh2").setAttribute("aria-pressed", String(n === 2));
   };
@@ -196,7 +196,7 @@ const SUFX = () => (CUR === "B" ? "_B" : "");
     box.classList.add("open"); btn.setAttribute("aria-pressed", "true"); });
   document.getElementById("sh1").addEventListener("click", () => show(1));
   document.getElementById("sh2").addEventListener("click", () => show(2));
-  document.getElementById("shPdf").addEventListener("click", () => window.open(`stairs_sheets${SUFX()}.pdf?v=1795958944`, "_blank"));
+  document.getElementById("shPdf").addEventListener("click", () => window.open(`stairs_sheets${SUFX()}.pdf?v=1796811406`, "_blank"));
   document.getElementById("shClose").addEventListener("click", close);
   img.addEventListener("click", e => {
     const sc = box.querySelector(".scroll"), r = img.getBoundingClientRect();
