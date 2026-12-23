@@ -61,7 +61,7 @@ function uv(geo,sc,wood){geo=geo.index?geo.toNonIndexed():geo;geo.computeBoundin
   const U=r.includes(gr)?gr:r[0],V=r.find(k=>k!==U),v=[p.getX(i),p.getY(i),p.getZ(i)];o[i*2]=v[U]/sc[0]+(wood?du:0);o[i*2+1]=v[V]/sc[1]+(wood?dv:0)}
  geo.setAttribute("uv",new THREE.BufferAttribute(o,2));return geo}
 for(const s of DATA){let geo;
- if(s.k==="rod"){geo=new THREE.CylinderGeometry(5,5,s.b-s.a,14);geo.rotateX(Math.PI/2);geo.translate(s.x,s.y,(s.a+s.b)/2)}
+ if(s.k==="rod"){geo=new THREE.BoxGeometry(10,10,s.b-s.a);geo.translate(s.x,s.y,(s.a+s.b)/2)}
  else{const sh=new THREE.Shape(s.p.map(q=>new THREE.Vector2(...q)));geo=new THREE.ExtrudeGeometry(sh,{depth:s.b-s.a,bevelEnabled:false});
   if(s.k==="z")geo.translate(0,0,s.a);else{geo.rotateX(Math.PI/2);geo.translate(0,s.b,0)}}
  let m=M[s.m];if(s.m==="wood"){geo=uv(geo,[1400,700],true);m=S({map:oak,roughness:.62,envMapIntensity:.7,color:new THREE.Color().setScalar(.9+rnd()*.16)})}
