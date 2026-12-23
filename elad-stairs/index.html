@@ -18,7 +18,7 @@ button[aria-pressed=true]{background:#1f2326;color:#fff}button:focus-visible{out
 <div class="head"><h1>מדרגות משוננות</h1><p>הדמיה · להמחשה בלבד</p></div>
 <nav aria-label="זוויות מבט">
 <button data-v="kitchen">מהמטבח</button><button data-v="entry">מהכניסה</button><button data-v="top">מלמעלה</button><button data-v="below">מלמטה</button><button data-v="cellar">מרתף</button>
-<button id="walls" aria-pressed="true">קירות</button></nav>
+<button id="walls" aria-pressed="true">קירות</button><button id="shade" aria-pressed="true">צל</button></nav>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
@@ -75,6 +75,8 @@ function go(k){const[a,b]=V[k],t=new THREE.Vector3(...b),p=new THREE.Vector3(...
 btn.forEach(x=>x.onclick=()=>go(x.dataset.v));ctl.addEventListener("start",()=>btn.forEach(x=>x.setAttribute("aria-pressed","false")));
 document.getElementById("walls").onclick=e=>{walls.visible=!walls.visible;e.currentTarget.setAttribute("aria-pressed",walls.visible)};
 function size(){R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}addEventListener("resize",size);size();
+const shade=document.getElementById("shade");shade.onclick=()=>{sun.castShadow=!sun.castShadow;shade.setAttribute("aria-pressed",sun.castShadow)};
+if(location.hash.includes("noshade"))shade.click();
 if(location.hash.includes("clean"))document.querySelectorAll("nav,.head").forEach(e=>e.style.display="none");
 go((location.hash.match(/kitchen|entry|top|below|cellar/)||["kitchen"])[0]);
 (function loop(){requestAnimationFrame(loop);ctl.update();const inn=cam.position.y>-50;if(M.ghost.depthWrite!==inn){M.ghost.depthWrite=inn;M.ghost.opacity=inn?1:.16;M.ghost.transparent=!inn;M.ghost.needsUpdate=true}R.render(scene,cam)})();
